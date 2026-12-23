@@ -130,7 +130,7 @@ svg.i{width:17px;height:17px;flex:none}
 /* ——— catalogue ——— */
 .meta{display:flex;justify-content:space-between;align-items:baseline;padding-block:28px 18px;font-size:13px;color:var(--mute)}
 .group{margin-bottom:clamp(40px,6vw,80px)}
-.ghead{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:18px;padding-block:22px 18px;border-top:1px solid var(--ink)}
+.ghead{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:18px;padding-block:22px 18px;border-top:1px solid var(--ink)}
 .ghead .i{font-family:var(--font);font-size:12px;color:var(--mute);direction:ltr}
 .ghead h2{font-weight:400;font-size:clamp(22px,2.4vw,30px);line-height:1.3}
 .ghead h2 small{display:block;font-family:var(--font);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-top:4px;direction:ltr;text-align:right}
@@ -145,6 +145,8 @@ svg.i{width:17px;height:17px;flex:none}
 .card .k{font-family:var(--font);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);direction:ltr;text-align:right}
 .grouped .card .k{display:none}
 .card h3{font-weight:500;font-size:16.5px;line-height:1.4;margin-top:6px}
+.card h3.lat,.qv h2.lat{font-family:var(--font);direction:ltr;text-align:right}
+.card .mixl{font-size:12.5px;color:var(--mute);margin-top:2px}
 .card .en{font-family:var(--font);font-size:12.5px;color:var(--mute);direction:ltr;text-align:right}
 .card .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:16px}
 .price{font-size:15px;white-space:nowrap}
@@ -272,7 +274,7 @@ footer img{height:16px;width:auto;opacity:.9}
       <a class="logo" href="#top"><img src="brand/wordmark.png" alt="HoReCa Kurdistan" width="520" height="76"></a>
       <nav>
         <a href="#catalog" data-t="nav_products"></a>
-        <a href="#soon" data-t="nav_soon"></a>
+        <a href="#coffee" data-gocat="coffee" data-t="nav_coffee"></a>
         <a href="#how" data-t="nav_how"></a>
         <div class="lang" role="group" aria-label="Language">
           <button type="button" data-lang="ku">کوردی</button>
@@ -291,21 +293,21 @@ footer img{height:16px;width:auto;opacity:.9}
           <a class="btn solid" href="#catalog" data-t="cta_browse"></a>
           <a class="btn ghost" id="heroWa" href="#" target="_blank" rel="noopener"><span data-icon="wa"></span><span data-t="cta_wa"></span></a>
         </div>
-        <a class="teaser" href="#soon"><span class="pill" data-t="soon"></span><span data-t="teaser"></span></a>
+        <a class="teaser" href="#coffee" data-gocat="coffee"><span class="pill" data-t="new"></span><span data-t="teaser"></span></a>
         <div class="facts">
           <div><b class="num" id="fTotal">83</b><span data-t="f_products"></span></div>
           <div><b class="num" id="fCats">6</b><span data-t="f_cats"></span></div>
-          <div><b class="num" id="fSoon">9</b><span data-t="f_soon"></span></div>
+          <div><b class="num" id="fCoffee">7</b><span data-t="f_coffee"></span></div>
         </div>
       </div>
       <div class="panel" aria-hidden="false">
         <div class="scard">
           <div class="bags">
-            <img src="img/c8.webp" alt="Il Mingardi S"><img src="img/c3.webp" alt="Qualità Extra Bar"><img src="img/c1.webp" alt="Qualità Espresso">
+            <img src="img/c4.webp" alt="Il Mingardi S Premium"><img src="img/c3.webp" alt="Qualità Extra Bar"><img src="img/c1.webp" alt="Qualità Espresso">
           </div>
           <div class="cap">
-            <div><span class="pill" data-t="soon"></span><span data-t="soon_card"></span></div>
-            <a href="#soon" data-t="see_all"></a>
+            <div><span class="pill" data-t="new"></span><span data-t="soon_card"></span></div>
+            <a href="#coffee" data-gocat="coffee" data-t="see_all"></a>
           </div>
         </div>
       </div>
@@ -330,18 +332,6 @@ footer img{height:16px;width:auto;opacity:.9}
 <main class="wrap">
   <div class="meta"><span id="count"></span><span id="crumb"></span></div>
   <div id="out"></div>
-
-  <section class="soon" id="soon">
-    <div class="shead">
-      <div>
-        <span class="pill" data-t="soon"></span>
-        <h2 data-t="soon_h2"></h2>
-        <p data-t="soon_p"></p>
-      </div>
-      <a class="btn solid" id="soonAll" href="#" target="_blank" rel="noopener"><span data-icon="wa"></span><span data-t="soon_ask"></span></a>
-    </div>
-    <div class="grid" id="soonGrid"></div>
-  </section>
 
   <section class="how" id="how">
     <h2 data-t="how_h2"></h2>
@@ -395,78 +385,72 @@ const PHONE_TXT = "+964 770 199 0880";
 const T = {
  ku:{
   title:"HoReCa Kurdistan — بەرهەمەکانی کافێ و ڕێستۆرانت",
-  nav_products:"بەرهەمەکان", nav_soon:"بەم زووانە", nav_how:"چۆنیەتی داواکردن", list:"لیستی داواکاری",
+  nav_products:"بەرهەمەکان", nav_coffee:"قاوە", nav_how:"چۆنیەتی داواکردن", list:"لیستی داواکاری",
   hero_h1:"هەموو پێداویستییەکانی کافێ،<br><em>لە یەک شوێن.</em>",
-  hero_p:"سیرۆپ، پیورێی میوە، سۆس و پاودەری <span class=\"ltr\">Essenza</span> و <span class=\"ltr\">Flair</span> بۆ هۆتێل، ڕێستۆرانت و کافێ. بەرهەمەکەت هەڵبژێرە و ڕاستەوخۆ لە واتساپەوە داوای بکە.",
+  hero_p:"قاوەی ئیتاڵیی <span class=\"ltr\">Amigos Caffè</span>، لەگەڵ سیرۆپ، پیورێی میوە، سۆس و پاودەری <span class=\"ltr\">Essenza</span> و <span class=\"ltr\">Flair</span> بۆ هۆتێل، ڕێستۆرانت و کافێ. بەرهەمەکەت هەڵبژێرە و ڕاستەوخۆ لە واتساپەوە داوای بکە.",
   cta_browse:"سەیرکردنی بەرهەمەکان", cta_wa:"پرسیار لە واتساپ",
-  soon:"بەم زووانە", soon_card:"قاوەی ئیتاڵی <span class=\"ltr\">Amigos Caffè</span>", see_all:"بینینی هەموو ←",
+  new:"نوێ", soon_card:"قاوەی ئیتاڵی <span class=\"ltr\">Amigos Caffè</span>", see_all:"بینینی قاوەکان ←",
   teaser:"قاوەی ئیتاڵی <span class=\"ltr\">Amigos Caffè</span>",
-  f_products:"بەرهەم", f_cats:"کۆمەڵە", f_soon:"قاوەی نوێ بەم زووانە",
+  f_products:"بەرهەم", f_cats:"کۆمەڵە", f_coffee:"جۆری قاوەی ئیتاڵی",
   search:"گەڕان", search_ph:"گەڕان… مانگۆ، Vanilla، سۆس", clear:"سڕینەوە", sort:"ڕیزکردن", all:"هەموو",
   sorts:["ڕیزکردن: بنەڕەت","ناو: A–Z","نرخ: کەم بۆ زۆر","نرخ: زۆر بۆ کەم"],
   items:"بەرهەم", results:q=>`ئەنجامی گەڕان بۆ «${q}»`, kinds:"جۆر", cur:"د.ع",
   add:"زیادکردن بۆ لیست", inlist:"لە لیستدایە", order:"داواکردن لە واتساپ", details:"وردەکاری",
   empty_h:"هیچ بەرهەمێک نەدۆزرایەوە.", empty_p:"وشەیەکی تر تاقی بکەرەوە، یان ڕاستەوخۆ لە واتساپ پرسیار بکە.", show_all:"پیشاندانی هەموو بەرهەمەکان",
   added:n=>`${n} زیادکرا بۆ لیست`,
-  soon_h2:"قاوەی ئیتاڵی <span class=\"ltr\">Amigos Caffè</span>",
-  soon_p:"تێکەڵەی قاوەی ئیتاڵی لە ترێستەوە، بۆ ئامێری ئێسپرێسۆ و کافێکان. نرخ و قەبارەکان بەم زووانە ڕادەگەیەنرێن — بۆ زانیاری زیاتر لە واتساپ پرسیار بکە.",
   soon_ask:"پرسیار دەربارەی ئەم بەرهەمانە", more:"زانیاری زیاتر", arabica:"ئەرابیکا", robusta:"ڕۆبۆستا", mix_tbd:"وردەکاری بەم زووانە",
   how_h2:"داواکردن،<br>بە سێ هەنگاو.",
   s1h:"هەڵبژاردن", s1p:"بە گەڕان یان کۆمەڵەکان بەرهەمەکەت بدۆزەرەوە. بۆ زانیاری زیاتر کرتە لە وێنەکە بکە.",
   s2h:"لیست دروستکردن", s2p:"بۆ داواکاری زیاتر لە بەرهەمێک، بە دوگمەی <span class=\"num\">+</span> زیادیان بکە بۆ لیست و ژمارەکەیان دیاری بکە.",
   s3h:"ناردن بە واتساپ", s3p:"داواکارییەکەت بە نووسینێکی ئامادەکراو دەچێتە واتساپ. تیمەکەمان وەڵامت دەداتەوە بۆ گەیاندن و پارەدان.",
-  foot:"بەرهەمەکانی <span class=\"ltr\">Essenza Hellas</span> و <span class=\"ltr\">Flair</span> · نرخەکان بە دیناری عێراقین.", wa_label:"واتساپ",
-  close:"داخستن", l_cat:"کۆمەڵە", l_size:"قەبارە", l_taste:"تام", l_price:"نرخ",
+  foot:"بەرهەمەکانی <span class=\"ltr\">Amigos Caffè</span>، <span class=\"ltr\">Essenza Hellas</span> و <span class=\"ltr\">Flair</span> · نرخەکان بە دیناری عێراقین.", wa_label:"واتساپ",
+  close:"داخستن", l_cat:"کۆمەڵە", l_size:"قەبارە", l_mix:"تێکەڵە", l_taste:"تام", l_price:"نرخ",
   view_list:"بینینی لیست", list_empty:"لیستەکەت بەتاڵە.<br>بە دوگمەی <span class=\"num\">+</span> بەرهەم زیاد بکە.", remove:"لابردن",
   total:"کۆی گشتی", pcs:"دانە", send:"ناردنی داواکاری بە واتساپ", clear_list:"پاککردنەوەی لیست",
   hint:`لیستەکە وەک نامەیەکی ئامادە دەچێتە واتساپ بۆ ژمارەی <span class="num">${PHONE_TXT}</span>. پێش ناردن دەتوانیت دەستکاری بکەیت.`,
-  sizes:{L:"قوتووی گەورە",S:"قوتووی بچووک",B:"کیسەی ١ کیلۆ",P13:"١٫٣ کیلۆ",L1:"١ لیتر"},
+  sizes:{L:"قوتووی گەورە",S:"قوتووی بچووک",B:"کیسەی ١ کیلۆ",P13:"١٫٣ کیلۆ",L1:"١ لیتر",K1:"دەنکی قاوە · ١ کیلۆ",K500:"دەنکی قاوە · ٥٠٠ گرام",G250:"هاڕاو · ٢٥٠ گرام",DG16:"١٦ کەپسولی Dolce Gusto"},
   m_hello:"سڵاو و ڕێز،\nپرسیارێکم هەیە دەربارەی بەرهەمەکانی HoReCa Kurdistan.",
-  m_one:(p,q)=>`سڵاو و ڕێز،\nدەمەوێت داوای ئەم بەرهەمە بکەم:\n\n${p.en} — ${p.ku}\n${cat(p.cat).ku}${p.size?" · "+T.ku.sizes[p.size]:""}\nژمارە: ${q}\nنرخ: ${fmt(p.price*q)} د.ع\n\nسوپاس بۆ هاوکاریتان.`,
+  m_one:(p,q)=>`سڵاو و ڕێز،\nدەمەوێت داوای ئەم بەرهەمە بکەم:\n\n${fullName(p,"ku")}\n${cat(p.cat).ku}${p.size?" · "+T.ku.sizes[p.size]:""}\nژمارە: ${q}\nنرخ: ${fmt(p.price*q)} د.ع\n\nسوپاس بۆ هاوکاریتان.`,
   m_list:(lines,total)=>`سڵاو و ڕێز،\nدەمەوێت داوای ئەم بەرهەمانە بکەم:\n\n${lines}\n\nکۆی گشتی: ${total} د.ع\n\nسوپاس بۆ هاوکاریتان.`,
   m_search:q=>`سڵاو و ڕێز،\nبەدوای ئەم بەرهەمەدا دەگەڕێم: ${q}\nئایا لای ئێوە بەردەستە؟\n\nسوپاس.`,
-  m_soon_all:"سڵاو و ڕێز،\nبینیم کە بەرهەمەکانی قاوەی Amigos Caffè بەم زووانە لای ئێوە بەردەست دەبن. تکایە دەتوانن زانیاری زیاترم پێ بدەن دەربارەی ئەو بەرهەمانە — جۆرەکان، قەبارە و نرخیان، و کەی بەردەست دەبن؟\n\nزۆر سوپاس بۆ کاتتان.",
-  m_soon_one:n=>`سڵاو و ڕێز،\nبینیم کە «${n}» لە Amigos Caffè بەم زووانە لای ئێوە بەردەست دەبێت. تکایە دەتوانن زانیاری زیاترم پێ بدەن دەربارەی ئەم بەرهەمە — جۆری تێکەڵە، قەبارەی بەستەبەندی، نرخ و کاتی بەردەستبوون؟\n\nزۆر سوپاس بۆ کاتتان.`
  },
  ar:{
   title:"HoReCa Kurdistan — مستلزمات المقاهي والمطاعم",
-  nav_products:"المنتجات", nav_soon:"قريباً", nav_how:"طريقة الطلب", list:"قائمة الطلب",
+  nav_products:"المنتجات", nav_coffee:"القهوة", nav_how:"طريقة الطلب", list:"قائمة الطلب",
   hero_h1:"كل ما يحتاجه مقهاك،<br><em>في مكان واحد.</em>",
-  hero_p:"شراب النكهات وهريس الفواكه والصوصات ومساحيق <span class=\"ltr\">Essenza</span> و<span class=\"ltr\">Flair</span> للفنادق والمطاعم والمقاهي. اختر منتجك واطلبه مباشرةً عبر واتساب.",
+  hero_p:"قهوة <span class=\"ltr\">Amigos Caffè</span> الإيطالية، وشراب النكهات وهريس الفواكه والصوصات ومساحيق <span class=\"ltr\">Essenza</span> و<span class=\"ltr\">Flair</span> للفنادق والمطاعم والمقاهي. اختر منتجك واطلبه مباشرةً عبر واتساب.",
   cta_browse:"تصفّح المنتجات", cta_wa:"تواصل عبر واتساب",
-  soon:"قريباً", soon_card:"قهوة <span class=\"ltr\">Amigos Caffè</span> الإيطالية", see_all:"عرض الكل ←",
+  new:"جديد", soon_card:"قهوة <span class=\"ltr\">Amigos Caffè</span> الإيطالية", see_all:"عرض القهوة ←",
   teaser:"قهوة <span class=\"ltr\">Amigos Caffè</span> الإيطالية",
-  f_products:"منتجاً", f_cats:"فئات", f_soon:"أصناف قهوة قريباً",
+  f_products:"منتجاً", f_cats:"فئات", f_coffee:"أصناف قهوة إيطالية",
   search:"بحث", search_ph:"ابحث… مانجو، Vanilla، صوص", clear:"مسح", sort:"الترتيب", all:"الكل",
   sorts:["الترتيب: الافتراضي","الاسم: A–Z","السعر: من الأقل","السعر: من الأعلى"],
   items:"منتج", results:q=>`نتائج البحث عن «${q}»`, kinds:"صنف", cur:"د.ع",
   add:"أضف إلى القائمة", inlist:"في القائمة", order:"اطلب عبر واتساب", details:"تفاصيل",
   empty_h:"لم نعثر على أي منتج.", empty_p:"جرّب كلمة أخرى، أو اسألنا مباشرةً عبر واتساب.", show_all:"عرض جميع المنتجات",
   added:n=>`أُضيف ${n} إلى القائمة`,
-  soon_h2:"قهوة <span class=\"ltr\">Amigos Caffè</span> الإيطالية",
-  soon_p:"خلطات قهوة إيطالية من تريستا، لآلات الإسبريسو والمقاهي. سيتم الإعلان عن الأسعار والأحجام قريباً — للاستفسار تواصل معنا عبر واتساب.",
   soon_ask:"استفسر عن هذه المنتجات", more:"مزيد من المعلومات", arabica:"أرابيكا", robusta:"روبوستا", mix_tbd:"التفاصيل قريباً",
   how_h2:"اطلب<br>بثلاث خطوات.",
   s1h:"اختر منتجك", s1p:"ابحث عن منتجك عبر البحث أو الفئات، واضغط على الصورة لعرض التفاصيل.",
   s2h:"أنشئ قائمتك", s2p:"لطلب أكثر من منتج، أضفها إلى القائمة بزر <span class=\"num\">+</span> وحدّد الكميات.",
   s3h:"أرسل عبر واتساب", s3p:"يصل طلبك إلى واتساب برسالة جاهزة، وسيتواصل معك فريقنا لترتيب التوصيل والدفع.",
-  foot:"منتجات <span class=\"ltr\">Essenza Hellas</span> و<span class=\"ltr\">Flair</span> · الأسعار بالدينار العراقي.", wa_label:"واتساب",
-  close:"إغلاق", l_cat:"الفئة", l_size:"الحجم", l_taste:"النكهة", l_price:"السعر",
+  foot:"منتجات <span class=\"ltr\">Amigos Caffè</span> و<span class=\"ltr\">Essenza Hellas</span> و<span class=\"ltr\">Flair</span> · الأسعار بالدينار العراقي.", wa_label:"واتساب",
+  close:"إغلاق", l_cat:"الفئة", l_size:"الحجم", l_mix:"الخلطة", l_taste:"النكهة", l_price:"السعر",
   view_list:"عرض القائمة", list_empty:"قائمتك فارغة.<br>أضف المنتجات بزر <span class=\"num\">+</span>.", remove:"إزالة",
   total:"المجموع", pcs:"قطعة", send:"إرسال الطلب عبر واتساب", clear_list:"مسح القائمة",
   hint:`ستُرسل القائمة كرسالة جاهزة عبر واتساب إلى الرقم <span class="num">${PHONE_TXT}</span>، ويمكنك تعديلها قبل الإرسال.`,
-  sizes:{L:"علبة كبيرة",S:"علبة صغيرة",B:"كيس 1 كغ",P13:"1.3 كغ",L1:"1 لتر"},
+  sizes:{L:"علبة كبيرة",S:"علبة صغيرة",B:"كيس 1 كغ",P13:"1.3 كغ",L1:"1 لتر",K1:"حبوب · 1 كغ",K500:"حبوب · 500 غ",G250:"مطحونة · 250 غ",DG16:"16 كبسولة Dolce Gusto"},
   m_hello:"السلام عليكم،\nلديّ استفسار بخصوص منتجات HoReCa Kurdistan.",
-  m_one:(p,q)=>`السلام عليكم،\nأودّ طلب المنتج التالي:\n\n${p.en} — ${p.ar}\n${cat(p.cat).ar}${p.size?" · "+T.ar.sizes[p.size]:""}\nالكمية: ${q}\nالسعر: ${fmt(p.price*q)} د.ع\n\nمع الشكر والتقدير.`,
+  m_one:(p,q)=>`السلام عليكم،\nأودّ طلب المنتج التالي:\n\n${fullName(p,"ar")}\n${cat(p.cat).ar}${p.size?" · "+T.ar.sizes[p.size]:""}\nالكمية: ${q}\nالسعر: ${fmt(p.price*q)} د.ع\n\nمع الشكر والتقدير.`,
   m_list:(lines,total)=>`السلام عليكم،\nأودّ طلب المنتجات التالية:\n\n${lines}\n\nالمجموع: ${total} د.ع\n\nمع الشكر والتقدير.`,
   m_search:q=>`السلام عليكم،\nأبحث عن المنتج التالي: ${q}\nهل هو متوفر لديكم؟\n\nمع الشكر.`,
-  m_soon_all:"السلام عليكم ورحمة الله،\nعلمتُ أن منتجات قهوة Amigos Caffè ستتوفر لديكم قريباً. أرجو التكرّم بتزويدي بمزيد من المعلومات عن هذه المنتجات، من حيث الأصناف والأحجام والأسعار وموعد التوفّر.\n\nمع خالص الشكر والتقدير.",
-  m_soon_one:n=>`السلام عليكم ورحمة الله،\nاطّلعتُ على منتج «${n}» من Amigos Caffè ضمن المنتجات القادمة. أرجو التكرّم بتزويدي بمزيد من المعلومات عنه، من حيث نوع الخلطة وأحجام التعبئة والسعر وموعد التوفّر.\n\nمع خالص الشكر والتقدير.`
  }
 };
 
 /* ——— data ——— */
 const CATS = [
+  {id:"coffee", ku:"قاوەی ئیتاڵی", ar:"القهوة الإيطالية", en:"Amigos Caffè · Trieste, Italy",
+   nku:"قاوەی ئیتاڵی لە Amigos Caffè، ترێستە — دەنکی قاوە، قاوەی هاڕاو و کەپسول.", nar:"قهوة إيطالية من Amigos Caffè، تريستا — حبوب ومطحونة وكبسولات."},
   {id:"syrups", ku:"سیرۆپی تام", ar:"شراب النكهات", en:"Essenza · Flavor Syrups · 1 L",
    nku:"سیرۆپی تام بۆ قاوە، لاتێ، ماچا، کۆکتێڵ و مۆکتێڵ.", nar:"شراب نكهات للقهوة واللاتيه والماتشا والكوكتيلات والموكتيلات."},
   {id:"flair", ku:"سیرۆپی Flair", ar:"شراب Flair", en:"Flair Syrups · Greece · 1 L",
@@ -480,9 +464,17 @@ const CATS = [
   {id:"choco", ku:"چوکلێتی خواردنەوە", ar:"الشوكولاتة الساخنة", en:"Essenza · Choco ’n’ Mix",
    nku:"پاودەری چوکلێتی گەرم بۆ کافێ و ماڵ.", nar:"مسحوق شوكولاتة ساخنة للمقاهي والمنازل."}
 ];
-const F="flair",S="syrups",P="purees",SA="sauces",C="cremoso",CH="choco";
+const CO="coffee",F="flair",S="syrups",P="purees",SA="sauces",C="cremoso",CH="choco";
 // [img, cat, english, kurdish, arabic, price, size, taste ku, taste ar]
 const RAW = [
+// coffee: [img, cat, english, kurdish, arabic, price, size, taste ku, taste ar, [arabica%, robusta%]]
+ ["c1",CO,"Qualità Espresso","Qualità Espresso","Qualità Espresso",29500,"K1","کرێمای چڕ و ترشێتیی زۆر کەم.","كريما كثيفة وحموضة شبه معدومة.",[40,60]],
+ ["c4",CO,"Il Mingardi S Premium","Il Mingardi S Premium","Il Mingardi S Premium",31500,"K1","کرێمی، بە بۆنی میوەی وشک و کاکاو.","كريمي بنفحات الفواكه المجففة والكاكاو.",[33,67]],
+ ["c3",CO,"Qualità Extra Bar","Qualità Extra Bar","Qualità Extra Bar",35500,"K1","هاوسەنگ و پڕ، بە بۆنێکی میوەیی.","متوازن وغني برائحة فاكهية.",[80,20]],
+ ["c5",CO,"Qualità Extra Bar (Vending)","Qualità Extra Bar (Vending)","Qualità Extra Bar (Vending)",27500,"K500","تامێکی شیرین؛ بۆ ئامێری فرۆشتنی ئۆتۆماتیکی دروستکراوە.","مذاق حلو؛ صُمّمت لآلات البيع الذاتي.",[5,95]],
+ ["c9",CO,"Qualità Blu","Qualità Blu","Qualità Blu",33500,"DG16","نەرم و شیرین، بە تامێکی چوکلێتی.","مذاق ناعم وحلو بلمسة من الشوكولاتة.",[60,40]],
+ ["c7",CO,"Qualità 1995 Blend","Qualità 1995 Blend","Qualità 1995 Blend",7000,"G250","مەخمەڵی و ناسک، بە دوای تامێکی بۆنخۆش.","مذاق مخملي ورقيق بنهاية عطرية.",[100,0]],
+ ["c6",CO,"Qualità Extra Bar ORO","Qualità Extra Bar ORO","Qualità Extra Bar ORO",6000,"G250"],
  [0,S,"Biscuit","بسکیت","بسكويت",19000,"L1"],[1,S,"Blackberry","بلاکبێری","بلاك بيري",19000,"L1"],[2,S,"Blue Blueberry","بلوبێری شین","بلوبيري أزرق",19000,"L1"],[3,S,"Blue Curaçao","بلو کوراساو","بلو كوراساو",19000,"L1"],[4,S,"Blueberry","بلوبێری","بلوبيري",19000,"L1"],[5,S,"Bubblegum","بەبڵگەم","علكة",19000,"L1"],[6,S,"Caramel","کەرامێل","كراميل",19000,"L1"],[7,S,"Cardamom","هێل","هيل",19000,"L1"],[8,S,"Chocolate","چوکلێت","شوكولاتة",19000,"L1"],
  [9,S,"Cinnamon","دارچین","قرفة",19000,"L1"],[10,S,"Coconut","گوێزی هیندی","جوز الهند",19000,"L1"],[11,S,"Cucumber","خەیار","خيار",19000,"L1"],[12,S,"Dragon Fruit","دراگۆن فروت","فاكهة التنين",19000,"L1"],[13,S,"Espresso","ئێسپرێسۆ","إسبريسو",19000,"L1"],[14,S,"Falernum","فالێرنەم","فاليرنوم",19000,"L1"],[15,S,"Garden Mint","پونگ","نعناع",19000,"L1"],[16,S,"Grapefruit","گرێپفروت","جريب فروت",19000,"L1"],[17,S,"Green Apple","سێوی سەوز","تفاح أخضر",19000,"L1"],[18,S,"Grenadine","گرێنادین","غرينادين",19000,"L1"],[19,S,"Hazelnut","بندق","بندق",19000,"L1"],[20,S,"Hibiscus","هیبسکەس","كركديه",19000,"L1"],
  [21,S,"Kiwi","کیوی","كيوي",19000,"L1"],[22,S,"Lavender","لاڤەندەر","لافندر",19000,"L1"],[23,S,"Lemon","لیمۆ","ليمون",19000,"L1"],[24,S,"Lime","لایم","لايم",19000,"L1"],[25,S,"Mango","مانگۆ","مانجو",19000,"L1"],[26,S,"Mastic","مەستەکی","مستكة",19000,"L1"],[27,S,"Mixed Berries","بێری تێکەڵ","توت مشكّل",19000,"L1"],[28,S,"Mojito","مۆهیتۆ","موهيتو",19000,"L1"],[29,S,"Passion Fruit","پاشن فروت","باشن فروت",19000,"L1"],[30,S,"Peach","قۆخ","خوخ",19000,"L1"],[31,S,"Peppermint","پێپەرمینت","نعناع فلفلي",19000,"L1"],[32,S,"Pineapple","ئەناناس","أناناس",19000,"L1"],
@@ -496,23 +488,14 @@ const RAW = [
  [78,CH,"Chocolate Leela","لیلا","ليلا",13000,"S","شلیک و کرێم","فراولة وكريمة"],[79,CH,"Chocolate with Hazelnut","چوکلێت و بندق","شوكولاتة بالبندق",13000,"S","بندق","بندق"],[80,CH,"Chocolate Buonito","بوونیتۆ","بوونيتو",13000,"S","وەیفەر، کرێم و بندق","ويفر وكريمة وبندق"],[81,CH,"Chios Mastic Chocolate","چوکلێت و مەستەکی","شوكولاتة بالمستكة",13000,"S","مەستەکیی خیۆس","مستكة خيوس"],
  [82,CH,"Kytherian Salt Caramel","چوکلێت و کەرامێلی سوێر","شوكولاتة بالكراميل المملّح",13000,"S","کەرامێل بە کەمێک خوێ","كراميل بلمسة ملح"]
 ];
-/* coming soon — Amigos Caffè (names as in the supplier list) */
-const SOON = [
- {img:"c1", name:"Qualità Espresso", mix:[40,60], pack:{ku:"دەنکی قاوە · ١ کیلۆ",ar:"حبوب · 1 كغ"}, ku:"کرێمای چڕ و ترشێتیی زۆر کەم.", ar:"كريما كثيفة وحموضة شبه معدومة."},
- {img:"c2", name:"Qualità Blu 1 kg", mix:[60,40], pack:{ku:"دەنکی قاوە · ١ کیلۆ",ar:"حبوب · 1 كغ"}, ku:"نەرم و شیرین، بە تامێکی چوکلێتی.", ar:"مذاق ناعم وحلو بلمسة من الشوكولاتة."},
- {img:"c3", name:"Qualità Extra Bar", mix:[80,20], ku:"هاوسەنگ و پڕ، بە بۆنێکی میوەیی.", ar:"متوازن وغني برائحة فاكهية."},
- {img:"c4", name:"Il Mingardi S Premium", mix:[33,67], pack:{ku:"دەنکی قاوە · ١ کیلۆ",ar:"حبوب · 1 كغ"}, ku:"کرێمی، بە بۆنی میوەی وشک و کاکاو.", ar:"كريمي بنفحات الفواكه المجففة والكاكاو."},
- {img:"c5", name:"Qualità Extra Bar (Vending)", mix:[5,95], ku:"تامێکی شیرین، بۆ ئامێری فرۆشتنی ئۆتۆماتیکی.", ar:"مذاق حلو، مخصص لآلات البيع الذاتي."},
- {img:"c6", name:"Qualità Extra Bar ORO", mix:[5,95], pack:{ku:"هاڕاو · ٢٥٠ گرام",ar:"مطحونة · 250 غ"}, ku:"", ar:""},
- {img:"c7", name:"Qualità 1995 Blend", mix:[100,0], pack:{ku:"هاڕاو · ٢٥٠ گرام",ar:"مطحونة · 250 غ"}, ku:"مەخمەڵی و ناسک، بە دوای تامێکی بۆنخۆش.", ar:"مذاق مخملي ورقيق بنهاية عطرية."},
- {img:"c8", name:"Il Mingardi S", mix:null, pack:{ku:"١٠ کەپسول",ar:"10 كبسولات"}, ku:"کەپسولی گونجاو لەگەڵ ئامێرەکانی <span class=\"ltr\">Nespresso</span>.", ar:"كبسولات متوافقة مع أجهزة <span class=\"ltr\">Nespresso</span>."},
- {img:"c9", name:"Qualità Blu", mix:[60,40], pack:{ku:"١٦ کەپسول",ar:"16 كبسولة"}, ku:"کەپسولی گونجاو لەگەڵ ئامێرەکانی <span class=\"ltr\">Dolce Gusto</span>.", ar:"كبسولات متوافقة مع أجهزة <span class=\"ltr\">Dolce Gusto</span>."}
-];
 
 const cat = id => CATS.find(c=>c.id===id);
 const fmt = n => n.toLocaleString("en-US");
 const $ = s => document.querySelector(s);
-const PRODUCTS = RAW.map(([img,c,en,ku,ar,price,size,dku,dar],i)=>({id:"p"+img,img:`img/${String(img).padStart(2,"0")}.webp`,cat:c,en,ku,ar,price,size,dku,dar,order:i}));
+const PRODUCTS = RAW.map(([img,c,en,ku,ar,price,size,dku,dar,mix],i)=>({id:"p"+img,img:`img/${String(img).padStart(2,"0")}.webp`,cat:c,en,ku,ar,price,size,dku,dar,mix,order:i}));
+const isLatin = s => /^[A-Za-z]/.test(s);
+const fullName = (p,l) => p.en===p[l] ? p.en : `${p.en} — ${p[l]}`;
+const mixText = m => [m[0]?`<span class="num">${m[0]}%</span> ${t("arabica")}`:"", m[1]?`<span class="num">${m[1]}%</span> ${t("robusta")}`:""].filter(Boolean).join(" · ");
 const byId = Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
 
 const norm = s => (s||"").toLowerCase()
@@ -552,9 +535,8 @@ function applyLang(){
   $("#chips").setAttribute("aria-label", t("l_cat"));
   $("#heroWa").href = waLink(t("m_hello"));
   $("#phoneLink").href = waLink(t("m_hello"));
-  $("#soonAll").href = waLink(t("m_soon_all"));
   $("#qMinus").setAttribute("aria-label","−"); $("#qPlus").setAttribute("aria-label","+");
-  render(); renderSoon(); refreshList();
+  render(); refreshList();
   if(openSheet===$("#qv") && qvItem) fillQv();
 }
 document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{ if(lang===b.dataset.lang) return; lang=b.dataset.lang; store.set("horeca-lang",lang); applyLang() });
@@ -574,8 +556,9 @@ function card(p){
     <button class="ph" type="button" data-open="${p.id}" aria-label="${t("details")} — ${pname(p)}"><img src="${p.img}" alt="${p.en} — ${pname(p)}" loading="lazy" width="600" height="800"></button>
     <div class="bd">
       <div class="k">${c.en.split(" · ")[0]}</div>
-      <h3>${pname(p)}</h3>
-      <div class="en">${p.en}</div>
+      <h3${isLatin(pname(p))?' class="lat"':""}>${pname(p)}</h3>
+      ${p.en!==pname(p)?`<div class="en">${p.en}</div>`:""}
+      ${p.mix?`<div class="mixl">${mixText(p.mix)}</div>`:""}
       <div class="ft">
         <div class="price"><span class="num">${fmt(p.price)}</span><span class="cur">${t("cur")}</span></div>
         <div class="acts">
@@ -607,25 +590,11 @@ function render(){
     out.innerHTML = groups.map(g=>{
       const prices=[...new Set(g.list.map(p=>p.price))].sort((a,b)=>a-b);
       const pr = prices.length>1?`<span class="num">${fmt(prices[0])}–${fmt(prices.at(-1))}</span> ${t("cur")}`:`<span class="num">${fmt(prices[0])}</span> ${t("cur")}`;
-      return `<section class="group"><div class="ghead"><span class="i">${String(g.i+1).padStart(2,"0")}</span><h2>${g.c[lang]}<small>${g.c.en}</small></h2><span class="p">${pr} · <span class="num">${g.list.length}</span> ${t("kinds")}</span></div><div class="grid">${g.list.map(card).join("")}</div></section>`;
+      return `<section class="group"><div class="ghead"><h2>${g.c[lang]}<small>${g.c.en}</small></h2><span class="p">${pr} · <span class="num">${g.list.length}</span> ${t("kinds")}</span></div><div class="grid">${g.list.map(card).join("")}</div></section>`;
     }).join("");
   } else {
     out.innerHTML = `<div class="grid" style="margin-bottom:80px">${items.map(card).join("")}</div>`;
   }
-}
-function renderSoon(){
-  const mix = m => !m ? t("mix_tbd") : [m[0]?`<span class="num">${m[0]}%</span> ${t("arabica")}`:"", m[1]?`<span class="num">${m[1]}%</span> ${t("robusta")}`:""].filter(Boolean).join(" · ");
-  $("#soonGrid").innerHTML = SOON.map(s=>`<article class="card">
-    ${s.pack?`<span class="badge">${s.pack[lang]}</span>`:""}
-    <div class="ph">${s.img?`<img src="img/${s.img}.webp" alt="${s.name}" loading="lazy" width="600" height="800">`:`<div class="ph-oro"><span class="ltr">Qualità Extra Bar<b>ORO</b></span></div>`}</div>
-    <div class="bd">
-      <div class="k">Amigos Caffè</div>
-      <h3>${s.name}</h3>
-      <div class="mix">${mix(s.mix)}</div>
-      ${s[lang]?`<p class="note">${s[lang]}</p>`:""}
-      <div class="ft"><span class="soonlbl">${t("soon")}</span><a class="more" href="${waLink(t("m_soon_one")(s.name))}" target="_blank" rel="noopener">${IC.wa}${t("more")}</a></div>
-    </div></article>`).join("");
-  $("#fSoon").textContent = SOON.length;
 }
 
 /* search */
@@ -646,6 +615,8 @@ $("#chips").addEventListener("click",e=>{
   state.cat=b.dataset.cat; render(); setHash();
   const y=$(".landing").getBoundingClientRect().bottom+window.scrollY; if(Math.abs(window.scrollY-y)>2) window.scrollTo({top:y,behavior:window.scrollY>y?"auto":"smooth"});
 });
+function goCatalog(){ const y=$(".landing").getBoundingClientRect().bottom+window.scrollY; window.scrollTo({top:y,behavior:"smooth"}) }
+document.addEventListener("click",e=>{ const a=e.target.closest("[data-gocat]"); if(!a) return; e.preventDefault(); state.cat=a.dataset.gocat; state.q=""; $("#q").value=""; syncSearch(); render(); setHash(); goCatalog(); });
 window.addEventListener("hashchange",()=>{ readHash(); render() });
 
 /* list */
@@ -667,7 +638,7 @@ function renderDrawer(){
   const ids=Object.keys(list);
   if(!ids.length){ $("#items").innerHTML=`<div class="none">${t("list_empty")}</div>`; $("#sum").innerHTML=""; return; }
   $("#items").innerHTML = ids.map(id=>{const p=byId[id];return `<div class="li"><img src="${p.img}" alt=""><div><h4>${pname(p)}</h4><div class="s"><span class="ltr">${p.en}</span> · ${cname(p.cat)}${p.size?" · "+t("sizes")[p.size]:""}</div><div class="s num">${fmt(p.price)} × ${list[id]}</div><button class="rm" type="button" data-rm="${id}">${t("remove")}</button></div><div class="qty"><button type="button" data-dec="${id}" aria-label="−">−</button><output class="num">${list[id]}</output><button type="button" data-inc="${id}" aria-label="+">+</button></div></div>`}).join("");
-  const lines = ids.map((id,i)=>{const p=byId[id];return `${i+1}. ${p.en} — ${pname(p)} (${cname(p.cat)}${p.size?"، "+t("sizes")[p.size]:""}) × ${list[id]} = ${fmt(p.price*list[id])} د.ع`}).join("\n");
+  const lines = ids.map((id,i)=>{const p=byId[id];return `${i+1}. ${fullName(p,lang)} (${cname(p.cat)}${p.size?"، "+t("sizes")[p.size]:""}) × ${list[id]} = ${fmt(p.price*list[id])} د.ع`}).join("\n");
   $("#sum").innerHTML = `<div class="tot"><span>${t("total")} · <span class="num">${listCount()}</span> ${t("pcs")}</span><b class="num">${fmt(listTotal())} <span style="font-family:var(--ar);font-size:13px;color:var(--mute)">${t("cur")}</span></b></div>
     <a class="btn solid" href="${waLink(t("m_list")(lines,fmt(listTotal())))}" target="_blank" rel="noopener">${IC.wa}${t("send")}</a>
     <div class="hint">${t("hint")}</div>
@@ -709,9 +680,9 @@ function setQv(){
 function fillQv(){
   const p=qvItem, c=cat(p.cat);
   $("#qvImg").src=p.img; $("#qvImg").alt=p.en;
-  $("#qvCat").textContent=c.en; $("#qvTitle").textContent=pname(p); $("#qvEn").textContent=p.en;
+  $("#qvCat").textContent=c.en; $("#qvTitle").textContent=pname(p); $("#qvTitle").classList.toggle("lat",isLatin(pname(p))); $("#qvEn").textContent=p.en===pname(p)?"":p.en;
   const taste = lang==="ar"?p.dar:p.dku;
-  $("#qvDl").innerHTML=`<div><dt>${t("l_cat")}</dt><dd>${c[lang]}</dd></div>${p.size?`<div><dt>${t("l_size")}</dt><dd>${t("sizes")[p.size]}</dd></div>`:""}${taste?`<div><dt>${t("l_taste")}</dt><dd>${taste}</dd></div>`:""}<div><dt>${t("l_price")}</dt><dd><span class="num">${fmt(p.price)}</span> ${t("cur")}</dd></div>`;
+  $("#qvDl").innerHTML=`<div><dt>${t("l_cat")}</dt><dd>${c[lang]}</dd></div>${p.size?`<div><dt>${t("l_size")}</dt><dd>${t("sizes")[p.size]}</dd></div>`:""}${p.mix?`<div><dt>${t("l_mix")}</dt><dd>${mixText(p.mix)}</dd></div>`:""}${taste?`<div><dt>${t("l_taste")}</dt><dd>${taste}</dd></div>`:""}<div><dt>${t("l_price")}</dt><dd><span class="num">${fmt(p.price)}</span> ${t("cur")}</dd></div>`;
   $("#qvNote").textContent = lang==="ar"?c.nar:c.nku;
   setQv();
 }
@@ -727,7 +698,7 @@ $("#out").addEventListener("click",e=>{
 
 let tt; function toast(m){ const el=$("#toast"); el.textContent=m; el.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("on"),1800) }
 
-$("#fTotal").textContent=PRODUCTS.length; $("#fCats").textContent=CATS.length;
+$("#fTotal").textContent=PRODUCTS.length; $("#fCats").textContent=CATS.length; $("#fCoffee").textContent=PRODUCTS.filter(p=>p.cat==="coffee").length;
 readHash(); applyLang();
 </script>
 </body>
