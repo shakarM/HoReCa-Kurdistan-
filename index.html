@@ -174,6 +174,7 @@ svg.i{width:17px;height:17px;flex:none}
 .soon .card .ph{background:var(--peach-2);cursor:default}
 .soon .card h3{font-family:var(--font);direction:ltr;text-align:right;font-weight:500}
 .soon .card .mix{font-size:12.5px;color:var(--mute);margin-top:2px}
+.soon .card .note .ltr{white-space:nowrap}
 .soon .card .note{font-size:13.5px;color:var(--ink-2);margin-top:6px;line-height:1.75}
 .soon .card .ft{flex-wrap:wrap}
 .more{display:inline-flex;align-items:center;gap:8px;height:38px;padding-inline:14px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:13px;transition:background .2s}
@@ -497,15 +498,15 @@ const RAW = [
 ];
 /* coming soon — Amigos Caffè (names as in the supplier list) */
 const SOON = [
- {img:"c1", name:"Qualità Espresso", mix:[40,60], ku:"کرێمای چڕ و ترشێتیی زۆر کەم.", ar:"كريما كثيفة وحموضة شبه معدومة."},
- {img:"c2", name:"Qualità Blu 1 kg", mix:[60,40], ku:"نەرم و شیرین، بە تامێکی چوکلێتی.", ar:"مذاق ناعم وحلو بلمسة من الشوكولاتة."},
+ {img:"c1", name:"Qualità Espresso", mix:[40,60], pack:{ku:"دەنکی قاوە · ١ کیلۆ",ar:"حبوب · 1 كغ"}, ku:"کرێمای چڕ و ترشێتیی زۆر کەم.", ar:"كريما كثيفة وحموضة شبه معدومة."},
+ {img:"c2", name:"Qualità Blu 1 kg", mix:[60,40], pack:{ku:"دەنکی قاوە · ١ کیلۆ",ar:"حبوب · 1 كغ"}, ku:"نەرم و شیرین، بە تامێکی چوکلێتی.", ar:"مذاق ناعم وحلو بلمسة من الشوكولاتة."},
  {img:"c3", name:"Qualità Extra Bar", mix:[80,20], ku:"هاوسەنگ و پڕ، بە بۆنێکی میوەیی.", ar:"متوازن وغني برائحة فاكهية."},
- {img:"c4", name:"Il Mingardi S Premium", mix:[33,67], ku:"کرێمی، بە بۆنی میوەی وشک و کاکاو.", ar:"كريمي بنفحات الفواكه المجففة والكاكاو."},
+ {img:"c4", name:"Il Mingardi S Premium", mix:[33,67], pack:{ku:"دەنکی قاوە · ١ کیلۆ",ar:"حبوب · 1 كغ"}, ku:"کرێمی، بە بۆنی میوەی وشک و کاکاو.", ar:"كريمي بنفحات الفواكه المجففة والكاكاو."},
  {img:"c5", name:"Qualità Extra Bar (Vending)", mix:[5,95], ku:"تامێکی شیرین، بۆ ئامێری فرۆشتنی ئۆتۆماتیکی.", ar:"مذاق حلو، مخصص لآلات البيع الذاتي."},
- {img:"c6", name:"Qualità Extra Bar ORO", mix:[5,95], ku:"قاوەی هاڕاو، پاکەتی ٢٥٠ گرامی.", ar:"قهوة مطحونة، عبوة 250 غ."},
- {img:"c7", name:"Qualità 1995 Blend", mix:[100,0], ku:"مەخمەڵی و ناسک، بە دوای تامێکی بۆنخۆش.", ar:"مذاق مخملي ورقيق بنهاية عطرية."},
- {img:"c8", name:"Il Mingardi S", mix:[80,20], ku:"بۆنی کاکاو، بادەم و پرتەقاڵ.", ar:"نفحات الكاكاو واللوز والبرتقال."},
- {img:"c9", name:"Qualità Blu", mix:[60,40], ku:"تامێکی هاوسەنگ بۆ بەیانیان و دوای نیوەڕۆ.", ar:"مذاق متوازن للصباح وما بعد الظهر."}
+ {img:"c6", name:"Qualità Extra Bar ORO", mix:[5,95], pack:{ku:"هاڕاو · ٢٥٠ گرام",ar:"مطحونة · 250 غ"}, ku:"", ar:""},
+ {img:"c7", name:"Qualità 1995 Blend", mix:[100,0], pack:{ku:"هاڕاو · ٢٥٠ گرام",ar:"مطحونة · 250 غ"}, ku:"مەخمەڵی و ناسک، بە دوای تامێکی بۆنخۆش.", ar:"مذاق مخملي ورقيق بنهاية عطرية."},
+ {img:"c8", name:"Il Mingardi S", mix:null, pack:{ku:"١٠ کەپسول",ar:"10 كبسولات"}, ku:"کەپسولی گونجاو لەگەڵ ئامێرەکانی <span class=\"ltr\">Nespresso</span>.", ar:"كبسولات متوافقة مع أجهزة <span class=\"ltr\">Nespresso</span>."},
+ {img:"c9", name:"Qualità Blu", mix:[60,40], pack:{ku:"١٦ کەپسول",ar:"16 كبسولة"}, ku:"کەپسولی گونجاو لەگەڵ ئامێرەکانی <span class=\"ltr\">Dolce Gusto</span>.", ar:"كبسولات متوافقة مع أجهزة <span class=\"ltr\">Dolce Gusto</span>."}
 ];
 
 const cat = id => CATS.find(c=>c.id===id);
@@ -615,12 +616,13 @@ function render(){
 function renderSoon(){
   const mix = m => !m ? t("mix_tbd") : [m[0]?`<span class="num">${m[0]}%</span> ${t("arabica")}`:"", m[1]?`<span class="num">${m[1]}%</span> ${t("robusta")}`:""].filter(Boolean).join(" · ");
   $("#soonGrid").innerHTML = SOON.map(s=>`<article class="card">
+    ${s.pack?`<span class="badge">${s.pack[lang]}</span>`:""}
     <div class="ph">${s.img?`<img src="img/${s.img}.webp" alt="${s.name}" loading="lazy" width="600" height="800">`:`<div class="ph-oro"><span class="ltr">Qualità Extra Bar<b>ORO</b></span></div>`}</div>
     <div class="bd">
       <div class="k">Amigos Caffè</div>
       <h3>${s.name}</h3>
       <div class="mix">${mix(s.mix)}</div>
-      <p class="note">${s[lang]}</p>
+      ${s[lang]?`<p class="note">${s[lang]}</p>`:""}
       <div class="ft"><span class="soonlbl">${t("soon")}</span><a class="more" href="${waLink(t("m_soon_one")(s.name))}" target="_blank" rel="noopener">${IC.wa}${t("more")}</a></div>
     </div></article>`).join("");
   $("#fSoon").textContent = SOON.length;
