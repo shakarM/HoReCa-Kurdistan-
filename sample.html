@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HoReCa Kurdistan — فۆرمی کافێ و داواکردنی سامپڵ</title>
+<link rel="icon" href="brand/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F1EB; --field:#FBFAF6; --tile:#EBE7DF;
+  --ink:#21160F; --ink-2:#4D433B; --mute:#8D8379;
+  --line:#DCD5CA; --line-2:#CAC1B4;
+  --peach:#FBE1D0; --teal:#86C7C6; --brown:#5E2A0D; --brown-2:#8A6048;
+  --err:#A3361F;
+  --font:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --ar:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;
+  --pad:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--ar);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.ltr{direction:ltr;unicode-bidi:isolate;font-family:var(--font)}
+.num{font-family:var(--font);font-feature-settings:"tnum" 1;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:1.5px solid currentColor;outline-offset:3px}
+svg.i{width:17px;height:17px;flex:none}
+.wrap{padding-inline:var(--pad);max-width:1480px;margin-inline:auto}
+
+/* header */
+.landing{background:var(--peach);color:var(--brown)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px;border-bottom:1px solid rgba(94,42,13,.16)}
+.logo img{height:24px;width:auto}
+.top nav{display:flex;align-items:center;gap:22px;font-size:14px}
+.back{color:var(--brown-2);display:inline-flex;align-items:center;gap:6px;transition:color .2s}
+.back:hover{color:var(--brown)}
+.lang{display:inline-flex;border:1px solid rgba(94,42,13,.28);border-radius:999px;padding:3px}
+.lang button{height:28px;padding-inline:12px;border-radius:999px;font-size:13px;color:var(--brown-2);transition:background .2s,color .2s}
+.lang button[aria-pressed="true"]{background:var(--brown);color:var(--peach)}
+@media (max-width:480px){.logo img{height:17px}.top nav{gap:12px}}
+.intro{max-width:760px;margin-inline:auto;padding:clamp(40px,7vw,80px) 0 clamp(32px,5vw,56px)}
+.intro h1{font-weight:300;font-size:clamp(32px,4.6vw,56px);line-height:1.18;letter-spacing:-.01em}
+.intro p{margin-top:18px;color:var(--brown-2);font-size:16px;line-height:1.9;max-width:600px}
+.intro .meta{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:13.5px;color:var(--brown)}
+.intro .meta::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.band{height:56px;background:var(--teal) url(brand/pattern-top.webp) center/cover}
+
+/* form */
+.form{max-width:760px;margin-inline:auto;padding:clamp(28px,5vw,56px) var(--pad) 120px}
+@media (min-width:860px){.form{padding-inline:0}}
+.blk{border:0;padding-block:28px 34px;border-top:1px solid var(--ink)}
+.blk:first-child{border-top:0;padding-top:0}
+.blk h2{font-weight:400;font-size:clamp(21px,2.3vw,26px);line-height:1.35}
+.blk .sub{color:var(--mute);font-size:13.5px;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;margin-top:22px}
+.grid .full{grid-column:1/-1}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.fld{display:flex;flex-direction:column;gap:8px;min-width:0}
+.lb{font-size:14px;font-weight:500;color:var(--ink)}
+.lb i{font-style:normal;color:var(--err);margin-inline-start:3px}
+.lb small{font-weight:400;color:var(--mute);font-size:12.5px;margin-inline-start:6px}
+.hintline{font-size:12.5px;color:var(--mute);margin-top:-4px}
+input[type=text],input[type=tel],input[type=number],textarea{width:100%;background:var(--field);border:1px solid var(--line-2);border-radius:4px;padding:12px 14px;font-size:15px;outline:none;transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:#A9A095}
+input:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(33,22,15,.06)}
+input[type=tel]{direction:ltr;text-align:right;font-family:var(--font)}
+input[type=number]{-moz-appearance:textfield;font-family:var(--font)}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+textarea{min-height:110px;resize:vertical;line-height:1.8}
+.fld.bad input,.fld.bad textarea{border-color:var(--err)}
+.err{font-size:12.5px;color:var(--err);display:none}
+.fld.bad .err{display:block}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:42px;padding:8px 16px;border:1px solid var(--line-2);border-radius:999px;background:var(--field);font-size:14px;color:var(--ink-2);display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s,color .15s;text-align:start}
+.opt:hover{border-color:var(--ink)}
+.opt[aria-pressed="true"],.opt[aria-checked="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.opt .tick{width:14px;height:14px;display:none}
+.opt[aria-pressed="true"] .tick{display:block}
+.qty{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.qty .box{position:relative;flex:0 0 150px}
+.qty .box input{padding-inline-end:46px}
+.qty .box span{position:absolute;inset-inline-end:14px;top:50%;translate:0 -50%;color:var(--mute);font-size:13.5px;pointer-events:none}
+
+/* samples */
+.samples{margin-top:22px}
+.pickbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border:1px dashed var(--line-2);border-radius:4px;background:var(--field);font-size:15px;color:var(--ink);transition:border-color .2s,background .2s}
+.pickbtn:hover{border-color:var(--ink)}
+.pickbtn svg{width:18px;height:18px}
+.chosen{display:grid;gap:0;margin-bottom:14px;border-top:1px solid var(--line)}
+.chosen:empty{display:none}
+.row{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;padding-block:10px;border-bottom:1px solid var(--line)}
+.row img{width:52px;height:69px;object-fit:contain;background:var(--tile);mix-blend-mode:multiply}
+.row h4{font-weight:500;font-size:14.5px;line-height:1.35}
+.row h4.lat{font-family:var(--font);direction:ltr;text-align:right}
+.row .s{font-size:12.5px;color:var(--mute)}
+.row .rm{font-size:12.5px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;padding:6px}
+.row .rm:hover{color:var(--ink)}
+
+/* submit */
+.submit{border-top:1px solid var(--ink);padding-top:30px;display:grid;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding-inline:26px;border-radius:2px;font-size:15px;font-weight:500;transition:background .2s,border-color .2s}
+.btn.solid{background:var(--brown);color:var(--peach)}
+.btn.solid:hover{background:#4A2009}
+.btn.ghost{border:1px solid var(--line-2);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink)}
+.submit .note{font-size:13px;color:var(--mute);line-height:1.8}
+.submit .clear{justify-self:start;font-size:12.5px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.alert{display:none;font-size:13.5px;color:var(--err)}
+.alert.on{display:block}
+
+/* sheets */
+.scrim{position:fixed;inset:0;background:rgba(33,22,15,.34);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:50;background:var(--paper);display:flex;flex-direction:column;visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s .45s}
+.sheet.on{visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.picker{left:50%;top:50%;width:min(980px,calc(100% - 48px));height:min(86vh,860px);transform:translate(-50%,-46%);opacity:0;border-radius:6px;overflow:hidden}
+.picker.on{transform:translate(-50%,-50%);opacity:1}
+.review{left:50%;top:50%;width:min(620px,calc(100% - 48px));max-height:88vh;transform:translate(-50%,-46%);opacity:0;border-radius:6px;overflow:hidden}
+.review.on{transform:translate(-50%,-50%);opacity:1}
+@media (max-width:700px){
+  .picker,.review{left:0;right:0;top:auto;bottom:0;width:100%;height:92vh;max-height:92vh;transform:translateY(100%);opacity:1;border-radius:14px 14px 0 0}
+  .review{height:auto}
+  .picker.on,.review.on{transform:none}
+}
+.sh-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.sh-head h2{font-weight:400;font-size:19px}
+.close{font-size:13px;color:var(--ink-2);display:inline-flex;gap:8px;align-items:center;padding:6px 0}
+.close:hover{color:var(--ink)}
+.tools{padding:14px 22px 10px;display:grid;gap:12px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline:-22px;padding-inline:22px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;height:36px;padding-inline:14px;border-radius:999px;font-size:13.5px;color:var(--ink-2);display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:background .2s,color .2s}
+.tab:hover{color:var(--ink)}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.tab b{font-weight:500;font-family:var(--font);font-size:11px;min-width:18px;height:18px;border-radius:999px;display:inline-grid;place-items:center;background:var(--teal);color:var(--brown);padding-inline:4px}
+.psearch{position:relative}
+.psearch svg{position:absolute;inset-inline-start:12px;top:50%;translate:0 -50%;width:16px;height:16px;color:var(--mute)}
+.psearch input{padding-inline-start:38px;height:44px;padding-block:0}
+.tiles{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));align-content:start;border-top:0}
+@media (max-width:480px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{position:relative;display:flex;flex-direction:column;text-align:start;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);padding-bottom:12px;transition:background .15s}
+.tile:hover{background:#EFEBE4}
+.tile .im{aspect-ratio:3/4;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.tile .nm{font-size:13.5px;font-weight:500;line-height:1.35;padding-inline:12px}
+.tile .nm.lat{font-family:var(--font);direction:ltr;text-align:right}
+.tile .sz{font-size:11.5px;color:var(--mute);padding-inline:12px;margin-top:2px}
+.tile .ck{position:absolute;top:10px;inset-inline-start:10px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line-2);background:var(--paper);display:grid;place-items:center;color:transparent;transition:background .15s,border-color .15s,color .15s}
+.tile .ck svg{width:14px;height:14px}
+.tile[aria-pressed="true"]{background:#EFEBE4}
+.tile[aria-pressed="true"] .ck{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.tiles .none{grid-column:1/-1;padding:60px 0;text-align:center;color:var(--mute)}
+.sh-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--ink)}
+.sh-foot > span{font-size:14px;color:var(--ink-2)}
+.sh-foot .btn{min-height:46px}
+.review .body{padding:18px 22px;overflow:auto}
+.review .body p{font-size:13.5px;color:var(--mute);margin-bottom:12px;line-height:1.8}
+.msg{white-space:pre-wrap;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:16px 18px;font-size:13.5px;line-height:1.85;color:var(--ink-2)}
+.review .sh-foot{display:grid;grid-template-columns:auto 1fr;gap:10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="landing">
+  <div class="wrap">
+    <header class="top">
+      <a class="logo" href="index.html"><img src="brand/wordmark.png" alt="HoReCa Kurdistan" width="520" height="76"></a>
+      <nav>
+        <a class="back" href="index.html"><span aria-hidden="true">→</span><span data-t="back"></span></a>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="ku">کوردی</button>
+          <button type="button" data-lang="ar">عربي</button>
+        </div>
+      </nav>
+    </header>
+    <div class="intro">
+      <h1 data-t="title"></h1>
+      <p data-t="intro"></p>
+      <div class="meta" data-t="time"></div>
+    </div>
+  </div>
+  <div class="band" aria-hidden="true"></div>
+</div>
+
+<form class="form" id="f" novalidate autocomplete="on">
+  <fieldset class="blk">
+    <h2 data-t="s1"></h2>
+    <div class="grid">
+      <label class="fld"><span class="lb"><span data-t="cafe"></span><i>*</i></span><input type="text" name="cafe" data-ph="cafe_ph" required autocomplete="organization"><span class="err" data-t="err"></span></label>
+      <label class="fld"><span class="lb"><span data-t="person"></span><i>*</i></span><input type="text" name="person" data-ph="person_ph" required autocomplete="name"><span class="err" data-t="err"></span></label>
+      <label class="fld"><span class="lb"><span data-t="phone"></span><i>*</i></span><input type="tel" name="phone" placeholder="0750 000 0000" required inputmode="tel" autocomplete="tel"><span class="err" data-t="err_phone"></span></label>
+      <label class="fld"><span class="lb"><span data-t="city"></span><i>*</i></span><input type="text" name="city" data-ph="city_ph" required autocomplete="street-address"><span class="err" data-t="err"></span></label>
+      <div class="fld full"><span class="lb" data-t="visit"></span><div class="opts" data-name="visit" data-mode="one" data-opts="visit_opts" role="radiogroup"></div></div>
+      <label class="fld full"><span class="lb"><span data-t="visit_note"></span><small data-t="optional"></small></span><input type="text" name="visitNote" data-ph="visit_note_ph"></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="blk">
+    <h2 data-t="s2"></h2>
+    <div class="grid">
+      <label class="fld"><span class="lb" data-t="machine"></span><input type="text" name="machine" data-ph="machine_ph"></label>
+      <label class="fld"><span class="lb" data-t="grinder"></span><input type="text" name="grinder" data-ph="grinder_ph"></label>
+      <label class="fld full"><span class="lb" data-t="brand"></span><input type="text" name="brand" data-ph="brand_ph"></label>
+      <div class="fld full"><span class="lb" data-t="ratio"></span><div class="opts" data-name="ratio" data-mode="one" data-opts="ratio_opts" role="radiogroup"></div></div>
+      <div class="fld full"><span class="lb" data-t="qty"></span>
+        <div class="qty"><label class="box"><span class="sr" data-t="qty"></span><input type="number" name="qty" min="0" step="any" inputmode="decimal" placeholder="30"><span data-t="kg"></span></label><div class="opts" data-name="per" data-mode="one" data-opts="per_opts" role="radiogroup"></div></div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="blk">
+    <h2 data-t="s3"></h2>
+    <div class="grid">
+      <div class="fld full"><span class="lb" data-t="taste"></span><div class="opts" data-name="taste" data-mode="one" data-opts="taste_opts" role="radiogroup"></div></div>
+      <div class="fld full"><span class="lb" data-t="needs"></span><span class="hintline" data-t="many"></span><div class="opts" data-name="needs" data-mode="many" data-opts="CATS"></div></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="blk">
+    <h2 data-t="s4"></h2>
+    <div class="grid">
+      <div class="fld full"><span class="lb" data-t="reasons"></span><span class="hintline" data-t="many_apply"></span><div class="opts" data-name="reasons" data-mode="many" data-opts="reason_opts"></div></div>
+      <label class="fld full"><span class="lb"><span data-t="why"></span><small data-t="optional"></small></span><textarea name="why" data-ph="why_ph"></textarea></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="blk" id="samplesBlk">
+    <h2><span data-t="s5"></span> <span class="num" id="sCount"></span></h2>
+    <p class="sub" data-t="s5_sub"></p>
+    <div class="samples">
+      <div class="chosen" id="chosen"></div>
+      <button type="button" class="pickbtn" id="openPicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="pickLbl"></span></button>
+    </div>
+  </fieldset>
+
+  <div class="submit">
+    <p class="alert" id="alert" role="alert" data-t="alert"></p>
+    <button type="submit" class="btn solid"><span data-icon="wa"></span><span data-t="submit"></span></button>
+    <p class="note" data-t="send_note"></p>
+    <button type="button" class="clear" id="clearForm" data-t="clear"></button>
+  </div>
+</form>
+
+<div class="scrim" id="scrim"></div>
+
+<section class="sheet picker" id="picker" role="dialog" aria-modal="true" aria-labelledby="pkTitle" aria-hidden="true">
+  <div class="sh-head"><h2 id="pkTitle" data-t="pick_title"></h2><button class="close" type="button" data-close><span data-t="close"></span> <span aria-hidden="true">✕</span></button></div>
+  <div class="tools">
+    <div class="tabs" id="tabs" role="group"></div>
+    <label class="psearch"><span class="sr" data-t="search"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="pq" autocomplete="off" enterkeyhint="search"></label>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <div class="sh-foot"><span id="pkCount"></span><button type="button" class="btn solid" data-close data-t="done"></button></div>
+</section>
+
+<section class="sheet review" id="review" role="dialog" aria-modal="true" aria-labelledby="rvTitle" aria-hidden="true">
+  <div class="sh-head"><h2 id="rvTitle" data-t="rv_title"></h2><button class="close" type="button" data-close><span data-t="close"></span> <span aria-hidden="true">✕</span></button></div>
+  <div class="body"><p data-t="rv_hint"></p><div class="msg" id="msg"></div></div>
+  <div class="sh-foot"><button type="button" class="btn ghost" data-close data-t="edit"></button><a class="btn solid" id="sendWa" href="#" target="_blank" rel="noopener"><span data-icon="wa"></span><span data-t="send"></span></a></div>
+</section>
+
+<script src="data.js"></script>
+<script>
+const TX = {
+ ku:{
+  doc:"HoReCa Kurdistan — فۆرمی کافێ و داواکردنی سامپڵ",
+  back:"بەرهەمەکان", title:"فۆرمی کافێ و داواکردنی سامپڵ",
+  intro:"چەند پرسیارێکی کورت دەربارەی کافێکەت، بۆ ئەوەی پێش سەردان یان ناردنی سامپڵ، گونجاوترین قاوە و بەرهەم بۆ ئامێر و مێنیوەکەت دیاری بکەین.",
+  time:"نزیکەی ٣ خولەک دەخایەنێت",
+  s1:"زانیاری کافێ", cafe:"ناوی کافێ", cafe_ph:"نموونە: کافێی باو", person:"ناوی بەرپرس یان باریستای سەرەکی", person_ph:"ناوی تەواو",
+  phone:"ژمارەی تەلەفۆن", city:"ناونیشان و شار", city_ph:"نموونە: هەولێر — گوندی ئیتاڵی",
+  visit:"کاتی گونجاو بۆ سەردان", visit_opts:["بەیانی (٩–١٢)","نیوەڕۆ (١٢–٤)","ئێوارە (٤–٨)"],
+  visit_note:"تێبینی دەربارەی کات", visit_note_ph:"نموونە: ڕۆژانی یەکشەممە و سێشەممە", optional:"ئارەزوومەندانە",
+  s2:"ئامێر و قاوەی ئێستا", machine:"جۆری مەکینەی ئێسپرێسۆ", machine_ph:"نموونە: La Marzocco Linea PB", grinder:"جۆری گرایندەر", grinder_ph:"نموونە: Mahlkönig E65S",
+  brand:"براندی قاوەی ئێستا", brand_ph:"ناوی براند یان دابەشکەر",
+  ratio:"ڕێژەی ئەرابیکا و ڕۆبۆستا", ratio_opts:["١٠٠٪ ئەرابیکا","زۆرتر ئەرابیکا","نیوە بە نیوە","زۆرتر ڕۆبۆستا","نازانم"],
+  qty:"بڕی بەکارهێنانی قاوە", kg:"کیلۆ", per_opts:["لە هەفتەیەکدا","لە مانگێکدا"],
+  s3:"تام و پێداویستی", taste:"ئەو تامەی بەدوایدا دەگەڕێن", taste_opts:["کرێمی و تاڵ","هاوسەنگ، چوکلێت و گوێز","ترشێتیی میوەیی"],
+  needs:"بەرهەمەکانی تر کە پێویستتانە", many:"دەتوانیت زیاتر لە یەکێک هەڵبژێریت",
+  s4:"گۆڕینی براند یان دابەشکەر", reasons:"چی وات لێدەکات براندی قاوە یان دابەشکەرەکەت بگۆڕیت؟", many_apply:"هەموو ئەوانەی پەیوەندییان هەیە هەڵبژێرە",
+  reason_opts:["نرخ","کوالیتی و تام","جێگیری کوالیتی","بەردەستبوون و گەیاندن","خزمەتگوزاری و پشتگیری","بەرهەمی نوێ"],
+  why:"زیاتر بۆمان بنووسە", why_ph:"نموونە: کوالیتی قاوەکەمان جێگیر نییە و گەیاندن دوادەکەوێت…",
+  s5:"سامپڵەکان", s5_sub:"ئەو بەرهەمانە هەڵبژێرە کە دەتەوێت سامپڵیان تاقی بکەیتەوە.",
+  pick:"هەڵبژاردنی سامپڵ", pick_more:"زیادکردن یان گۆڕینی سامپڵ",
+  submit:"پێداچوونەوە و ناردن", send_note:`نامەیەکی ڕێکخراو ئامادە دەکرێت بۆ ناردن بۆ ژمارەی <span class="num">${PHONE_TXT}</span> لە ڕێگەی واتساپەوە.`,
+  clear:"پاککردنەوەی فۆرم", err:"تکایە ئەم خانەیە پڕ بکەرەوە.", err_phone:"تکایە ژمارەیەکی تەواو بنووسە.", alert:"تکایە خانە پێویستەکان پڕ بکەرەوە.",
+  pick_title:"هەڵبژاردنی سامپڵ", search:"گەڕان", search_ph:"گەڕان… مانگۆ، Vanilla، Espresso", done:"تەواو", close:"داخستن", all:"هەموو",
+  picked:n=>`سامپڵی هەڵبژێردراو: <span class="num">${n}</span>`, none:"هیچ بەرهەمێک نەدۆزرایەوە.", remove:"لابردن",
+  rv_title:"پێداچوونەوەی نامەکە", rv_hint:"ئەمە ئەو نامەیەیە کە دەچێتە واتساپ. لەوێش دەتوانیت پێش ناردن دەستکاری بکەیت.", edit:"دەستکاریکردن", send:"ناردن بە واتساپ",
+  m_hi:"سڵاو و ڕێز،", m_head:"فۆرمی کافێ و داواکردنی سامپڵ — HoReCa Kurdistan", m_s1:"زانیاری کافێ", m_s2:"ئامێر و قاوە", m_s3:"تام و پێداویستی", m_s4:"هۆکاری گۆڕین", m_s5:"سامپڵە داواکراوەکان", m_why:"تێبینی", m_reasons:"هۆکارەکان", m_end:"سوپاس بۆ کاتتان."
+ },
+ ar:{
+  doc:"HoReCa Kurdistan — نموذج المقهى وطلب العينات",
+  back:"المنتجات", title:"نموذج المقهى وطلب العينات",
+  intro:"بضعة أسئلة قصيرة عن مقهاك، لنحدّد القهوة والمنتجات الأنسب لآلاتك وقائمتك قبل الزيارة أو إرسال العينات.",
+  time:"يستغرق حوالي 3 دقائق",
+  s1:"معلومات المقهى", cafe:"اسم المقهى", cafe_ph:"مثال: مقهى باو", person:"اسم المسؤول أو الباريستا الرئيسي", person_ph:"الاسم الكامل",
+  phone:"رقم الهاتف", city:"العنوان والمدينة", city_ph:"مثال: أربيل — القرية الإيطالية",
+  visit:"الوقت المناسب للزيارة", visit_opts:["صباحاً (9–12)","ظهراً (12–4)","مساءً (4–8)"],
+  visit_note:"ملاحظة حول الوقت", visit_note_ph:"مثال: أيام الأحد والثلاثاء", optional:"اختياري",
+  s2:"الآلات والقهوة الحالية", machine:"نوع آلة الإسبريسو", machine_ph:"مثال: La Marzocco Linea PB", grinder:"نوع المطحنة", grinder_ph:"مثال: Mahlkönig E65S",
+  brand:"علامة القهوة الحالية", brand_ph:"اسم العلامة أو الموزّع",
+  ratio:"نسبة الأرابيكا والروبوستا", ratio_opts:["100% أرابيكا","أرابيكا أكثر","نصف ونصف","روبوستا أكثر","لا أعرف"],
+  qty:"كمية استهلاك القهوة", kg:"كغ", per_opts:["أسبوعياً","شهرياً"],
+  s3:"النكهة والاحتياجات", taste:"النكهة التي تبحثون عنها", taste_opts:["كريمية ومُرّة","متوازنة، شوكولاتة ومكسرات","حموضة فاكهية"],
+  needs:"منتجات أخرى تحتاجونها", many:"يمكنك اختيار أكثر من خيار",
+  s4:"تغيير العلامة أو الموزّع", reasons:"ما الذي يدفعكم لتغيير علامة القهوة أو الموزّع؟", many_apply:"اختر كل ما ينطبق",
+  reason_opts:["السعر","الجودة والمذاق","ثبات الجودة","التوفّر والتوصيل","الخدمة والدعم","منتجات جديدة"],
+  why:"أخبرنا بالمزيد", why_ph:"مثال: جودة القهوة غير ثابتة والتوصيل يتأخر…",
+  s5:"العينات", s5_sub:"اختر المنتجات التي تودّ تجربة عيناتها.",
+  pick:"اختيار العينات", pick_more:"إضافة العينات أو تغييرها",
+  submit:"المراجعة والإرسال", send_note:`سيتم تجهيز رسالة منظّمة لإرسالها عبر واتساب إلى الرقم <span class="num">${PHONE_TXT}</span>.`,
+  clear:"مسح النموذج", err:"يرجى تعبئة هذا الحقل.", err_phone:"يرجى كتابة رقم كامل.", alert:"يرجى تعبئة الحقول المطلوبة.",
+  pick_title:"اختيار العينات", search:"بحث", search_ph:"ابحث… مانجو، Vanilla، Espresso", done:"تم", close:"إغلاق", all:"الكل",
+  picked:n=>`العينات المختارة: <span class="num">${n}</span>`, none:"لم نعثر على أي منتج.", remove:"إزالة",
+  rv_title:"مراجعة الرسالة", rv_hint:"هذه هي الرسالة التي ستُرسل عبر واتساب، ويمكنك تعديلها هناك قبل الإرسال.", edit:"تعديل", send:"إرسال عبر واتساب",
+  m_hi:"السلام عليكم،", m_head:"نموذج المقهى وطلب العينات — HoReCa Kurdistan", m_s1:"معلومات المقهى", m_s2:"الآلات والقهوة", m_s3:"النكهة والاحتياجات", m_s4:"سبب التغيير", m_s5:"العينات المطلوبة", m_why:"ملاحظات", m_reasons:"الأسباب", m_end:"مع الشكر والتقدير."
+ }
+};
+const CHECK='<svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+document.querySelectorAll("[data-icon]").forEach(el=>el.outerHTML=IC[el.dataset.icon]);
+
+let lang = store.get("horeca-lang","ku"); if(!TX[lang]) lang="ku";
+const t = k => TX[lang][k];
+const pname = p => p[lang];
+const form = $("#f");
+
+/* draft: plain values plus option indexes, so switching language keeps answers */
+const blank = () => ({fields:{}, opts:{visit:[],ratio:[],per:[1],taste:[],needs:[],reasons:[]}, samples:[]});
+let D = Object.assign(blank(), store.get("horeca-sample-draft", {}));
+D.samples = (D.samples||[]).filter(id=>byId[id]);
+const save = () => store.set("horeca-sample-draft", D);
+
+/* option groups */
+function optList(key){ return key==="CATS" ? CATS.map(c=>c[lang]) : t(key) }
+function renderOpts(){
+  document.querySelectorAll(".opts").forEach(box=>{
+    const name=box.dataset.name, many=box.dataset.mode==="many", sel=D.opts[name]||[];
+    box.innerHTML = optList(box.dataset.opts).map((label,i)=>`<button type="button" class="opt" data-i="${i}" ${many?`aria-pressed="${sel.includes(i)}"`:`role="radio" aria-checked="${sel.includes(i)}"`}>${many?CHECK:""}${label}</button>`).join("");
+  });
+}
+form.addEventListener("click",e=>{
+  const b=e.target.closest(".opt"); if(!b) return;
+  const box=b.parentElement, name=box.dataset.name, i=+b.dataset.i, many=box.dataset.mode==="many";
+  let sel=D.opts[name]||[];
+  if(many) sel = sel.includes(i) ? sel.filter(x=>x!==i) : [...sel,i];
+  else sel = sel[0]===i && name!=="per" ? [] : [i];
+  D.opts[name]=sel; save(); renderOpts();
+  box.querySelector(`[data-i="${i}"]`).focus({preventScroll:true});
+});
+form.addEventListener("input",e=>{
+  const el=e.target; if(!el.name) return;
+  D.fields[el.name]=el.value; save();
+  if(el.closest(".fld.bad") && valid(el)) el.closest(".fld").classList.remove("bad");
+});
+
+/* samples */
+function sizeOf(p){ return p.size ? (SIZES[lang][p.size]||"") : "" }
+function renderChosen(){
+  $("#chosen").innerHTML = D.samples.map(id=>{const p=byId[id], c=cat(p.cat); return `<div class="row"><img src="${p.img}" alt=""><div><h4${isLatin(pname(p))?' class="lat"':""}>${pname(p)}</h4><div class="s">${c[lang]}${sizeOf(p)?SEP(lang)+sizeOf(p):""}</div></div><button type="button" class="rm" data-rm="${id}">${t("remove")}</button></div>`}).join("");
+  $("#sCount").textContent = D.samples.length ? `(${D.samples.length})` : "";
+  $("#pickLbl").textContent = D.samples.length ? t("pick_more") : t("pick");
+}
+$("#chosen").addEventListener("click",e=>{ const b=e.target.closest("[data-rm]"); if(!b) return; D.samples=D.samples.filter(x=>x!==b.dataset.rm); save(); renderChosen(); });
+
+/* picker */
+let pk = {cat: CATS[0].id, q:""};
+function renderTabs(){
+  $("#tabs").innerHTML = [{id:"all"},...CATS].map(c=>{
+    const n = c.id==="all" ? D.samples.length : D.samples.filter(id=>byId[id].cat===c.id).length;
+    return `<button type="button" class="tab" data-cat="${c.id}" aria-pressed="${pk.cat===c.id}">${c.id==="all"?t("all"):c[lang]}${n?`<b>${n}</b>`:""}</button>`;
+  }).join("");
+}
+function renderTiles(){
+  const q=norm(pk.q);
+  const items = PRODUCTS.filter(p=>(pk.cat==="all"||p.cat===pk.cat)&&(!q||p.hay.includes(q)));
+  $("#tiles").innerHTML = items.length ? items.map(p=>{
+    const on=D.samples.includes(p.id);
+    return `<button type="button" class="tile" data-id="${p.id}" aria-pressed="${on}"><span class="ck">${IC.check}</span><span class="im"><img src="${p.img}" alt="" loading="lazy" width="600" height="800"></span><span class="nm${isLatin(pname(p))?" lat":""}">${pname(p)}</span><span class="sz">${cat(p.cat)[lang]}${sizeOf(p)?SEP(lang)+sizeOf(p):""}</span></button>`;
+  }).join("") : `<div class="none">${t("none")}</div>`;
+  $("#pkCount").innerHTML = t("picked")(D.samples.length);
+}
+$("#tabs").addEventListener("click",e=>{ const b=e.target.closest("[data-cat]"); if(!b) return; pk.cat=b.dataset.cat; renderTabs(); renderTiles(); $("#tiles").scrollTop=0; });
+$("#pq").addEventListener("input",e=>{ pk.q=e.target.value; if(pk.q && pk.cat!=="all"){ pk.cat="all"; renderTabs(); } renderTiles(); });
+$("#tiles").addEventListener("click",e=>{
+  const b=e.target.closest(".tile"); if(!b) return; const id=b.dataset.id;
+  D.samples = D.samples.includes(id) ? D.samples.filter(x=>x!==id) : [...D.samples,id];
+  save(); b.setAttribute("aria-pressed", D.samples.includes(id)); renderTabs(); $("#pkCount").innerHTML=t("picked")(D.samples.length); renderChosen();
+});
+
+/* sheets */
+let open=null, lastFocus=null;
+function show(el){ lastFocus=document.activeElement; open=el; el.classList.add("on"); el.setAttribute("aria-hidden","false"); $("#scrim").classList.add("on"); document.body.style.overflow="hidden"; setTimeout(()=>el.querySelector("[data-close]").focus({preventScroll:true}),60) }
+function closeAll(){ document.querySelectorAll(".sheet.on").forEach(s=>{s.classList.remove("on");s.setAttribute("aria-hidden","true")}); $("#scrim").classList.remove("on"); document.body.style.overflow=""; open=null; if(lastFocus) lastFocus.focus({preventScroll:true}) }
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",closeAll));
+$("#scrim").onclick=closeAll;
+document.addEventListener("keydown",e=>{ if(e.key==="Escape" && open) closeAll() });
+$("#openPicker").onclick=()=>{ pk.q=""; $("#pq").value=""; renderTabs(); renderTiles(); show($("#picker")); };
+
+/* validation */
+function valid(el){
+  const v=el.value.trim();
+  if(el.name==="phone") return v.replace(/\D/g,"").length>=10;
+  return !el.required || v.length>0;
+}
+function validate(){
+  let first=null;
+  form.querySelectorAll("input[required]").forEach(el=>{ const ok=valid(el); el.closest(".fld").classList.toggle("bad",!ok); if(!ok&&!first) first=el; });
+  $("#alert").classList.toggle("on",!!first);
+  if(first){ first.closest(".fld").scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(()=>first.focus({preventScroll:true}),300) }
+  return !first;
+}
+
+/* message */
+function pickedLabels(name,key){ const L=optList(key); return (D.opts[name]||[]).map(i=>L[i]).filter(Boolean) }
+function buildMessage(){
+  const v=k=>(D.fields[k]||"").trim();
+  const out=[t("m_hi"),"",`*${t("m_head")}*`];
+  const sec=(title,rows)=>{ rows=rows.filter(r=>r[1]); if(!rows.length) return; out.push("",`*${title}*`,...rows.map(([l,val])=>`• ${l}: ${val}`)) };
+  sec(t("m_s1"),[[t("cafe"),v("cafe")],[t("person"),v("person")],[t("phone"),v("phone")],[t("city"),v("city")],[t("visit"),[...pickedLabels("visit","visit_opts"),v("visitNote")].filter(Boolean).join(" — ")]]);
+  const per=pickedLabels("per","per_opts")[0]||"";
+  sec(t("m_s2"),[[t("machine"),v("machine")],[t("grinder"),v("grinder")],[t("brand"),v("brand")],[t("ratio"),pickedLabels("ratio","ratio_opts").join("")],[t("qty"),v("qty")?`${v("qty")} ${t("kg")} ${per}`.trim():""]]);
+  sec(t("m_s3"),[[t("taste"),pickedLabels("taste","taste_opts").join("")],[t("needs"),pickedLabels("needs","CATS").join("، ")]]);
+  sec(t("m_s4"),[[t("m_reasons"),pickedLabels("reasons","reason_opts").join("، ")],[t("m_why"),v("why")]]);
+  if(D.samples.length){
+    out.push("",`*${t("m_s5")} (${D.samples.length})*`);
+    D.samples.forEach((id,i)=>{ const p=byId[id]; const sz=sizeOf(p); out.push(`${i+1}. ${p.en===pname(p)?p.en:`${p.en} (${pname(p)})`} — ${cat(p.cat)[lang]}${sz?SEP(lang)+sz:""}`) });
+  }
+  out.push("",t("m_end"));
+  return out.join("\n");
+}
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  form.querySelectorAll("input,textarea").forEach(el=>{ if(el.name) D.fields[el.name]=el.value }); save();
+  if(!validate()) return;
+  const m=buildMessage(); $("#msg").textContent=m; $("#sendWa").href=waLink(m); show($("#review"));
+});
+$("#clearForm").onclick=()=>{ D=blank(); save(); form.reset(); form.querySelectorAll(".fld.bad").forEach(f=>f.classList.remove("bad")); $("#alert").classList.remove("on"); applyLang(); window.scrollTo({top:0,behavior:"smooth"}) };
+
+/* language */
+function applyLang(){
+  document.documentElement.lang = lang==="ar"?"ar":"ckb"; document.title=t("doc");
+  document.querySelectorAll("[data-t]").forEach(el=>{ el.innerHTML=t(el.dataset.t) });
+  document.querySelectorAll("[data-ph]").forEach(el=>{ el.placeholder=t(el.dataset.ph) });
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  $("#pq").placeholder=t("search_ph"); $("#tabs").setAttribute("aria-label",t("pick_title"));
+  renderOpts(); renderChosen();
+  if(open===$("#picker")){ renderTabs(); renderTiles(); }
+  if(open===$("#review")){ const m=buildMessage(); $("#msg").textContent=m; $("#sendWa").href=waLink(m); }
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{ if(lang===b.dataset.lang) return; lang=b.dataset.lang; store.set("horeca-lang",lang); applyLang() });
+
+/* restore */
+form.querySelectorAll("input,textarea").forEach(el=>{ if(el.name && D.fields[el.name]!=null) el.value=D.fields[el.name] });
+applyLang();
+</script>
+</body>
+</html>
